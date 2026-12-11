@@ -3,37 +3,175 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="大鹅记账隐私政策，说明本机记账、设备端截图识别和可选 iCloud 同步的数据处理方式。">
+  <meta name="description" content="大鹅记账隐私政策，说明本地记账、截图识别、AI 解析、账号、iCloud 同步与购买相关的数据处理方式。">
+  <meta name="theme-color" content="#f3f7f5">
   <title>大鹅记账隐私政策</title>
   <link rel="canonical" href="https://lukuixu.github.io/goose-ledger-legal/privacy/">
   <style>
-    body { margin: 0; color: #202124; background: #fff; font: 16px/1.75 system-ui, sans-serif; }
-    main { box-sizing: border-box; max-width: 46rem; margin: auto; padding: 2.5rem 1.25rem 4rem; }
-    h1 { line-height: 1.25; margin-top: 0; }
-    h2 { font-size: 1.2rem; margin-top: 2rem; }
-    a { color: #15539a; overflow-wrap: anywhere; }
+    :root {
+      color-scheme: light;
+      --ink: #18312e;
+      --muted: #526762;
+      --line: #dce7e3;
+      --paper: #ffffff;
+      --ground: #f3f7f5;
+      --accent: #147a68;
+      --accent-soft: #e4f2ed;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--ground);
+      font: 16px/1.8 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { width: min(100% - 32px, 820px); margin: 0 auto; padding: 48px 0 72px; }
+    .topline { color: var(--accent); font-size: .86rem; font-weight: 700; letter-spacing: .04em; }
+    h1 { margin: 12px 0 14px; font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.2; letter-spacing: -.04em; }
+    .lead { max-width: 680px; margin: 0; color: var(--muted); font-size: 1.08rem; }
+    .summary {
+      margin: 28px 0 22px;
+      padding: 22px 24px;
+      border: 1px solid #cde4db;
+      border-radius: 18px;
+      background: var(--accent-soft);
+    }
+    .summary strong { display: block; margin-bottom: 5px; }
+    .summary p { margin: 0; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 30px;
+    }
+    nav a {
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--paper);
+      font-size: .9rem;
+      text-decoration: none;
+    }
+    nav a:hover, nav a:focus-visible { border-color: var(--accent); color: var(--accent); }
+    section {
+      margin: 16px 0;
+      padding: 26px clamp(20px, 5vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+      scroll-margin-top: 18px;
+    }
+    h2 { margin: 0 0 14px; font-size: 1.3rem; line-height: 1.4; }
+    h3 { margin: 20px 0 5px; font-size: 1rem; }
+    p { margin: 10px 0; }
+    ul { margin: 8px 0 12px; padding-left: 1.25rem; }
+    li { margin: 6px 0; padding-left: 2px; }
+    a { color: var(--accent); overflow-wrap: anywhere; }
+    .note { color: var(--muted); font-size: .94rem; }
+    .contact { border-color: #cde4db; }
+    footer { padding: 20px 4px 0; color: var(--muted); font-size: .88rem; }
+    @media (max-width: 520px) {
+      main { width: min(100% - 22px, 820px); padding-top: 30px; }
+      section { padding: 22px 18px; border-radius: 15px; }
+      .summary { padding: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>大鹅记账隐私政策</h1>
-    <p>大鹅记账由个人开发者运营。本政策适用于中国大陆发行的大鹅记账，自该版本正式上线之日起生效。</p>
+    <header>
+      <div class="topline">大鹅记账 · 隐私说明 · 更新于 2026 年 12 月 11 日</div>
+      <h1>你的账本，由你掌握</h1>
+      <p class="lead">本政策说明大鹅记账在本机记账、截图识别、AI 解析、账号、iCloud 同步和购买等功能中的数据处理方式。可选服务只在你使用相应功能时处理相关信息。</p>
+      <div class="summary">
+        <strong>先了解这几件事</strong>
+        <p>账本默认保存在设备上。截图由 Apple Vision 在设备端识别。只有你确认发送时，识别文字才会通过大鹅记账服务交给 DeepSeek 生成草稿。iCloud 同步由你主动开启，登录和购买也只处理相应服务所需的信息。</p>
+      </div>
+    </header>
 
-    <h2>本机记账与截图识别</h2>
-    <p>账单、账本、分类、资产账户、预算、周期模板、心愿和偏好设置保存在你的设备上。你选择支付截图后，App 使用 iOS 的 Apple Vision 在设备上识别文字。截图原图不会由本 App 上传到开发者服务器。你可以在 App 内查看、编辑和删除账单，也可以通过「我的 → 数据管理」导出或恢复 JSON 备份。导出的文件由你选择保存位置并自行管理。</p>
+    <nav aria-label="政策章节">
+      <a href="#scope">适用范围</a>
+      <a href="#data">信息与用途</a>
+      <a href="#storage">保存与安全</a>
+      <a href="#services">第三方服务</a>
+      <a href="#rights">你的选择</a>
+      <a href="#contact">更新与联系</a>
+    </nav>
 
-    <h2>可选的 iCloud 同步</h2>
-    <p>你可以在「我的 → iCloud 同步」主动开启同步。开启后，账单、账本、自定义分类和资产账户会同步至当前 Apple 账户对应的 CloudKit 私有数据库。同步内容采用应用层加密。为处理离线编辑和冲突，镜像会保留加密的历史修订和删除标记。预算、心愿、周期模板、昵称、主题和配色留在设备上。</p>
-    <p>关闭同步后，App 不再主动继续同步。已同步至 iCloud 的数据由 Apple 的 iCloud 服务管理。更换 Apple 账户或迁移账本时，可使用 App 内 JSON 备份导出和恢复。使用 iCloud 服务时，Apple 也会按照其隐私政策处理提供服务所需的信息。</p>
+    <section id="scope">
+      <h2>一、适用范围</h2>
+      <p>大鹅记账由个人开发者陆奎旭运营。本政策适用于中国大陆发行的大鹅记账及本隐私政策页面。不同版本可能提供不同功能；只有在你的版本中提供并由你使用的可选功能，才会按本政策相应章节处理数据。</p>
+      <p>本地记账无需登录。AI 解析、账号和额度服务仅在相应服务开放且你选择使用时适用。iCloud 同步默认关闭，需由你在 App 中主动开启。</p>
+    </section>
 
-    <h2>购买</h2>
-    <p>App 以一次性付费下载方式提供。购买和付款由 Apple 处理。开发者不会收到你的银行卡或支付凭证信息，也不通过业务账号核验购买。退款和重新下载请通过 Apple 提供的渠道办理。</p>
+    <section id="data">
+      <h2>二、我们处理的信息及用途</h2>
+      <h3>本地账本与设置</h3>
+      <p>你录入或确认的账单、账本、分类、资产账户、预算、周期模板、心愿及偏好设置保存在设备上，用于记账、统计和个性化显示。你可以查看、编辑和删除账单。</p>
 
-    <h2>数据请求与联系方式</h2>
-    <p>你可以在 App 内管理或删除本机账单，并关闭 iCloud 同步。有关个人信息处理的问题，或希望提出隐私请求，请通过下方邮箱联系。请只提供处理请求所需的信息。</p>
+      <h3>截图识别</h3>
+      <p>当你选择支付截图时，App 使用 iOS 的 Apple Vision 在设备上识别文字。截图原图不会由大鹅记账上传到开发者服务器。你可以在保存前核对和修改识别内容。通过「我的 → 数据管理」可以导出或恢复 JSON 备份。导出文件保存到你选择的位置，由你自行管理。</p>
 
-    <h2>运营者与联系方式</h2>
-    <p>运营者：陆奎旭。邮箱：<a href="mailto:2973809127@qq.com">2973809127@qq.com</a>。也可查看 <a href="../support/">大鹅记账支持</a>。</p>
+      <h3>可选 AI 解析</h3>
+      <p>如果你选择 AI 解析，App 会先展示待发送的识别文字供你检查。只有你确认后，文字才会通过大鹅记账服务发送给 DeepSeek，用于生成账单草稿。原始截图不会随该请求发送。你可以先编辑文字或移除其中的账号、订单号等信息，也可以不发送并继续手动记账。</p>
+      <p>为提供解析、额度核算、请求去重和故障排查，服务会处理账号标识、请求标识、请求摘要、用量、状态和必要的设备验证信息。解析文本和结果只用于即时处理及短期内存缓存，不写入服务端业务数据库。</p>
+
+      <h3>可选账号与额度服务</h3>
+      <p>当你选择 Apple 或微信登录时，登录提供方的身份验证信息会用于确认身份。大鹅记账服务处理应用账号标识、会话状态、适用的设备验证信息及额度记录，用于登录、保护接口和提供 AI 服务。登录凭证由对应登录提供方签发，不用于本地账本识别。</p>
+
+      <h3>可选 iCloud 同步</h3>
+      <p>你在「我的 → iCloud 同步」开启后，账单、账本、自定义分类和资产账户会同步到当前 Apple 账户对应的 CloudKit 私有数据库。预算、心愿、周期模板、昵称、主题和配色保留在设备上。</p>
+
+      <h3>购买</h3>
+      <p>通过 App Store 购买时，Apple 负责付款处理。若你的版本提供会员或 AI 次数等应用内购买，大鹅记账服务会处理核验交易、商品、交易状态和账号关联所需的信息，用于发放或恢复相应权益。开发者不会收到你的银行卡号或 Apple 支付凭证。退款、订阅管理和重新下载请通过 Apple 提供的渠道办理。</p>
+    </section>
+
+    <section id="storage">
+      <h2>三、保存位置、期限与安全</h2>
+      <ul>
+        <li><strong>设备本地：</strong>账本和设置保存在 App 的本地存储中，直到你在 App 内删除、清除 App 数据或卸载 App。JSON 备份由你选择保存位置，删除备份需在相应位置操作。</li>
+        <li><strong>iCloud：</strong>同步内容采用应用层加密。为处理离线修改和冲突，CloudKit 镜像会保留加密的历史修订和删除标记。关闭同步会停止后续同步，但不会自动删除此前已同步到 iCloud 的数据。云端数据由 Apple 的 iCloud 服务管理。</li>
+        <li><strong>AI 解析：</strong>解析文字和结果仅在请求处理及短期内存缓存期间使用。服务记录请求摘要、用量和处理状态，用于额度结算、请求去重和排障，不包含原始截图。</li>
+        <li><strong>账号与购买：</strong>账号会话和额度信息在提供相应服务所需期间保存。订单及核验记录用于发放权益、防止重复入账和处理对账。Apple 对付款及其服务数据的保留按 Apple 的规则处理。</li>
+      </ul>
+      <p>我们使用 App 沙盒、传输加密和同步内容的应用层加密等措施保护数据。你也可以通过设备密码和系统安全设置保护本机内容。任何通过互联网或设备保存的数据都可能受到设备、网络或服务中断的影响。</p>
+    </section>
+
+    <section id="services">
+      <h2>四、第三方服务与信息披露</h2>
+      <p>按你使用的功能，信息可能由以下服务处理：</p>
+      <ul>
+        <li><strong>Apple：</strong>Apple Vision 在设备上识别图片文字；CloudKit 在你开启同步后保存加密镜像；App Store 处理应用购买及可用的应用内购买。</li>
+        <li><strong>微信：</strong>仅在你选择微信登录时，用于完成身份验证。</li>
+        <li><strong>DeepSeek：</strong>仅在你确认使用 AI 解析后，接收识别文字并生成账单草稿。其处理方式同时受 DeepSeek 的服务规则约束。</li>
+      </ul>
+      <p>我们不会出售你的个人信息。法律法规要求、主管机关依法提出请求，或为保护用户及公众的合法权益所必需时，我们可能在适用范围内提供必要信息。</p>
+    </section>
+
+    <section id="rights">
+      <h2>五、你的选择与数据请求</h2>
+      <ul>
+        <li>你可以在 App 内查看、编辑或删除账单，并导出或恢复 JSON 备份。</li>
+        <li>发送 AI 请求前，你可以检查、编辑待发送文字，也可以取消发送。</li>
+        <li>你可以在 App 内关闭 iCloud 同步。关闭后本机账本仍保留，已同步数据由 Apple 的 iCloud 服务管理。</li>
+        <li>你可以退出账号、管理设备会话或在「我的 → 账号与 AI 额度」申请注销。注销账号不会自动删除本机账本或 iCloud 数据；如仍有 Apple 订阅，也需在 Apple 的订阅管理中单独处理。</li>
+        <li>你可以通过本页联系方式提出查询、更正、删除或撤回授权等请求。为处理请求，请只提供必要的信息。</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>六、政策更新与联系</h2>
+      <p>当应用功能或数据处理方式发生变化时，我们会更新本政策并在本页公布。更新后的内容自发布之日起适用。</p>
+      <p>运营者：陆奎旭。隐私问题或数据请求请联系 <a href="mailto:2973809127@qq.com">2973809127@qq.com</a>，也可以查看 <a href="../support/">大鹅记账支持</a>。</p>
+      <p class="note">最后更新：2026 年 12 月 11 日。</p>
+    </section>
+
+    <footer>© 大鹅记账</footer>
   </main>
 </body>
 </html>
